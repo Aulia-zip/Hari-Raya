@@ -1,0 +1,125 @@
+:root {
+    --gold: #f1c40f;
+    --dark-green: #0a2e1f;
+    --bright-green: #2ecc71;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a472a 0%, #051a10 100%);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Partikel Animasi 🌙💫 */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatParticle 5s linear infinite;
+    font-size: 1.2rem;
+    z-index: 0;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Card Styling */
+.main-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--gold);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+.header-box {
+    background: rgba(0,0,0,0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 1px solid var(--gold);
+}
+
+.message-table {
+    display: grid;
+    grid-template-columns: 50px 1fr 50px;
+    align-items: center;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 20px 0;
+    margin: 20px 0;
+}
+
+.highlight { color: var(--gold); font-size: 2.5rem; text-shadow: 0 0 10px var(--gold); }
+
+/* Tombol */
+.btn-primary, .btn-final {
+    background: linear-gradient(45deg, #f1c40f, #f39c12);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+    transition: 0.3s;
+}
+
+.btn-primary:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+/* Ketupat Design */
+.ketupat-shape {
+    width: 150px;
+    height: 150px;
+    background: var(--bright-green);
+    transform: rotate(45deg);
+    border: 4px solid var(--dark-green);
+    position: relative;
+    margin: 50px auto;
+    overflow: hidden;
+    box-shadow: 20px 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Pola Anyaman */
+.weave {
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%);
+    background-size: 30px 30px;
+}
+
+.screen { display: none; width: 100%; text-align: center; }
+.screen.active { display: block; animation: zoomIn 0.5s ease; }
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.hidden { display: none; }
+.popup {
+    background: white;
+    color: var(--dark-green);
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 400px;
+    margin: 20px auto;
+    animation: slideUp 0.5s forwards;
+}
+
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

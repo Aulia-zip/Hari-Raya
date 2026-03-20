@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Raya - Idul Fitri</title>
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --dark-green: #0a2e1f;
+            --bright-green: #2ecc71;
+            --neon-glow: 0 0 15px rgba(241, 196, 15, 0.7);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1a472a 0%, #051a10 100%);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: float 6s linear infinite;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- SCREEN SYSTEM --- */
+        .screen { display: none; text-align: center; z-index: 10; width: 100%; height: 100%; justify-content: center; align-items: center; }
+        .screen.active { display: flex; flex-direction: column; animation: zoomIn 0.6s ease forwards; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- MAIN CARD --- */
+        .main-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(241, 196, 15, 0.4);
+            padding: 40px 60px;
+            border-radius: 30px;
+            width: fit-content;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+        }
+
+        .recipient-box {
+            border: 1px solid var(--gold);
+            border-radius: 50px; padding: 8px 25px; margin-bottom: 25px;
+            display: inline-block; box-shadow: var(--neon-glow);
+            animation: pulseBox 2s infinite alternate;
+        }
+
+        .name-text {
+            color: var(--gold); font-weight: bold; text-transform: uppercase;
+            background: linear-gradient(90deg, #f1c40f, #fff, #f1c40f);
+            background-size: 200% auto; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes pulseBox { from { box-shadow: 0 0 5px var(--gold); } to { box-shadow: 0 0 20px var(--gold); } }
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        .message-row {
+            border-top: 1.5px solid var(--gold);
+            border-bottom: 1.5px solid var(--gold);
+            padding: 20px; margin: 20px 0;
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        .highlight { color: var(--gold); font-size: 2.5rem; font-weight: bold; text-shadow: 0 0 15px var(--gold); }
+
+        /* --- KETUPAT VISUAL --- */
+        .ketupat-visual {
+            width: 160px; height: 160px;
+            background: var(--bright-green); transform: rotate(45deg);
+            border: 5px solid var(--dark-green); box-shadow: 15px 15px 40px rgba(0,0,0,0.5);
+            animation: swing 3s infinite ease-in-out; cursor: pointer;
+        }
+        @keyframes swing { 0%, 100% { transform: rotate(42deg); } 50% { transform: rotate(48deg); } }
+
+        .final-letter {
+            display: none; background: white; color: var(--dark-green);
+            padding: 40px; border-radius: 20px; width: 85%; max-width: 380px;
+            border: 4px solid var(--gold); box-shadow: 0 0 30px var(--gold);
+            animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+        }
+        @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* --- EVASIVE BUTTON --- */
+        .btn-wrapper {
+            position: relative;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            background: linear-gradient(to bottom, #f1c40f, #d4ac0d);
+            border: none; padding: 15px 35px; border-radius: 50px;
+            font-weight: bold; color: var(--dark-green); cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none; display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn.evasive { position: absolute; z-index: 999; }
+        .btn:hover { box-shadow: 0 0 25px var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div id="particle-wrapper"></div>
+
+    <section id="page-1" class="screen active">
+        <div class="main-card">
+            <div class="recipient-box">
+                <span style="color: white; font-size: 0.8rem; opacity: 0.8;">Kepada:</span> 
+                <span class="name-text">Kaka Aulia</span>
+            </div>
+            <div class="message-row">
+                <span>✨</span>
+                <div>
+                    <h1 style="margin:0; font-weight: normal; font-size: 1.5rem;">Selamat Hari Raya</h1>
+                    <span class="highlight">Idul Fitri 1447 H</span>
+                </div>
+                <span>✨</span>
+            </div>
+            <button class="btn" onclick="goToPage2()">PENCET AKU</button>
+        </div>
+    </section>
+
+    <section id="page-2" class="screen">
+        <div id="ketupat-area" onclick="handleExplosion(this)">
+            <div class="ketupat-visual"></div>
+            <h3 style="margin-top: 60px; color: var(--gold); text-shadow: 0 0 10px black;">Klik Untuk Kejutan!</h3>
+        </div>
+
+        <div id="final-card" class="final-letter">
+            <h1 style="font-size: 3rem; margin: 0;">🌙</h1>
+            <h2>Mohon Maaf Lahir & Batin</h2>
+            <p>Selamat idulfitri untuk kamu dan keluarga, semoga di hari kemenangan ini, pintu berkah terbuka lebar untukmu dan keluarga. ya. Mohon maaf lahir dan batin 🙏 Trimo kasih yo, kak mattedo nyak.</p>
+            
+            <div class="btn-wrapper">
+                <a href="https://app.gopay.co.id/NF8p/8d9em6xj" id="thr-button" class="btn" onmouseover="evadeButton()" onclick="checkPrank(event)">KEJUTAN MU DISINI!</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Particle Creator
+        function spawnParticle() {
+            const emojis = ['🌙', '💫', '✨', '⭐'];
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            p.style.animationDuration = (Math.random() * 2 + 4) + 's';
+            document.getElementById('particle-wrapper').appendChild(p);
+            setTimeout(() => p.remove(), 6000);
+        }
+        setInterval(spawnParticle, 350);
+
+        // 2. Navigation
+        function goToPage2() {
+            document.getElementById('page-1').classList.remove('active');
+            document.getElementById('page-2').classList.add('active');
+        }
+
+        // 3. Explosion
+        function handleExplosion(element) {
+            for(let i=0; i<40; i++) {
+                const dot = document.createElement('div');
+                dot.style.position = 'fixed';
+                dot.style.left = '50%'; dot.style.top = '50%';
+                dot.style.width = '10px'; dot.style.height = '10px';
+                dot.style.backgroundColor = (i % 2 == 0) ? '#f1c40f' : '#fff';
+                dot.style.borderRadius = '50%';
+                document.body.appendChild(dot);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 150 + Math.random() * 150;
+                
+                dot.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px) scale(0)`, opacity: 0 }
+                ], { duration: 1200, easing: 'ease-out' }).onfinish = () => dot.remove();
+            }
+
+            element.style.transform = 'scale(0) rotate(720deg)';
+            element.style.opacity = '0';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+                document.getElementById('final-card').style.display = 'block';
+            }, 600);
+        }
+
+        // 4. GAME PRANK: Evasive Button with Dynamic Text
+        let escapeCount = 0;
+        const maxEscapes = 3;
+
+        function evadeButton() {
+            const btn = document.getElementById('thr-button');
+            
+            if (escapeCount < maxEscapes) {
+                btn.classList.add('evasive');
+                
+                // Geser posisi tombol
+                const randomX = (Math.random() - 0.5) * 280; 
+                const randomY = (Math.random() - 0.5) * 180; 
+                btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                
+                // MELEDEK: Ganti tulisan di tombol saja
+                const prankTexts = ["Eits", "Pencet teruss!!", "Coba lagi HAHAA!"];
+                btn.innerText = prankTexts[escapeCount];
+                
+                escapeCount++;
+            } else {
+                // Berhenti dan kembali normal
+                btn.style.transform = `translate(0, 0)`;
+                btn.style.backgroundColor = '#2ecc71';
+                btn.style.color = '#fff';
+                btn.innerText = "YAUDAH NIH"; // Kembali ke teks asli
+            }
+        }
+
+        function checkPrank(event) {
+            if (escapeCount < maxEscapes) {
+                event.preventDefault();
+                evadeButton();
+            }
+        }
+    </script>
+</body>
+</html>
